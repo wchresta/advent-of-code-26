@@ -1,14 +1,12 @@
 #include "day01.h"
 
-#include <gtest/gtest.h>
 #include <absl/status/status_matchers.h>
+#include <gtest/gtest.h>
 
-namespace day01
-{
-  namespace
-  {
+namespace day01 {
+namespace {
 
-    const std::string TEST_INPUT = R"(57
+const std::string TEST_INPUT = R"(57
 57
 55
 57
@@ -31,10 +29,9 @@ namespace day01
 76
 )";
 
-    TEST(Day01Test, SolveReturnsSomething)
-    {
-      EXPECT_THAT(day01::solve(TEST_INPUT), absl_testing::IsOkAndHolds("186276\n193050"));
-    }
+TEST(Day01Test, SolveReturnsSomething) {
+  EXPECT_THAT(day01::solve(TEST_INPUT), absl_testing::IsOkAndHolds("186276\n193050"));
+}
 
-  } // namespace
-} // namespace day01
+}  // namespace
+}  // namespace day01

@@ -23,12 +23,14 @@
       inputsFrom = [ aoc26 ];
       packages = with pkgs; [
         gdb
+        clang-tools
       ];
 
       shellHook = ''
         alias b='cmake --build --preset dev'
         alias t='b && ctest --preset dev --output-on-failure'
         alias c='cmake --preset dev'
+        alias f='clang-format -i src/*.cpp src/*.h'
         [ -d build/dev ] || c
       '';
     };
