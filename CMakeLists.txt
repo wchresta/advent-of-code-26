@@ -35,3 +35,4 @@ function(make_day day)
 endfunction()
 
 make_day(day01)
+make_day(day02)

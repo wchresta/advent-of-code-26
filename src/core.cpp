@@ -41,7 +41,7 @@ absl::StatusOr<std::vector<int>> ReadIntLines(const std::string& name) {
 }
 
 std::string SolveInput(const std::string& name, StatusSolver solve) {
-  auto input = core::ReadInput("day01");
+  auto input = core::ReadInput(name);
   if (!input.ok()) return absl::StrFormat("InputError: %v", input.status().message());
   auto soln = solve(input.value());
   return soln.value_or(absl::StrFormat("SolveError: %v", soln.status().message()));
