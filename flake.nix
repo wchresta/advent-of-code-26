@@ -10,10 +10,8 @@
 
       src = ./.;
 
-      nativeBuildInputs = with pkgs; [
-        cmake
-        ninja
-      ];
+      nativeBuildInputs = with pkgs; [ cmake ninja ];
+      buildInputs = with pkgs; [ abseil-cpp gtest ];
     };
   in {
     packages = {
@@ -23,6 +21,16 @@
 
     devShells.default = pkgs.mkShell {
       inputsFrom = [ aoc26 ];
+      packages = with pkgs; [
+        gdb
+      ];
+
+      shellHook = ''
+        alias b='cmake --build --preset dev'
+        alias t='b && ctest --preset dev --output-on-failure'
+        alias c='cmake --preset dev'
+        [ -d build/dev ] || c
+      '';
     };
   });
 }

@@ -1,0 +1,6 @@
+{
+    "nixEnvSelector.nixFile": "${workspaceFolder}/flake.nix",
+    "nixEnvSelector.useFlakes": true,
+    "nixEnvSelector.flakeShell": "default",
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
+}
