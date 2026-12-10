@@ -1,0 +1,25 @@
+#include "day00.h"
+
+#include <absl/status/statusor.h>
+#include <absl/status/status_macros.h>
+
+#include <string>
+
+#include "core.h"
+
+namespace day00 {
+
+std::string solveDay() {
+  auto part1 = core::SolveInput("day00", solve1);
+  auto part2 = core::SolveInput("day00", solve2);
+  return absl::StrFormat("%s\n%s", part1, part2);
+}
+
+absl::StatusOr<std::string> solve1(const std::string& program) {
+  return absl::StrFormat("%s", "OUT");
+}
+
+absl::StatusOr<std::string> solve2(const std::string& program) {
+  return absl::StrFormat("%s", "OUT");
+}
+}  // namespace day00

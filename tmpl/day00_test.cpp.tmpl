@@ -1,0 +1,15 @@
+#include "day00.h"
+
+#include <absl/status/status_matchers.h>
+#include <gtest/gtest.h>
+
+namespace day00 {
+namespace {
+TEST(Day00Test, Solve1ReturnsCorrectValue) {
+  EXPECT_THAT(solve1(""), absl_testing::IsOkAndHolds("OUT"));
+}
+TEST(Day00Test, Solve2ReturnsCorrectValue) {
+  EXPECT_THAT(solve2(""), absl_testing::IsOkAndHolds("OUT"));
+}
+}  // namespace
+}  // namespace day00
