@@ -31,7 +31,8 @@
         alias t='b && ctest --preset dev --output-on-failure'
         alias c='cmake --preset dev'
         alias f='clang-format -i src/*.cpp src/*.h'
-        [ -d build/dev ] || c
+        r() { cmake --preset dev && ./build/dev/''${1}_main; }
+        [ -d build/dev ] || cmake --present dev
       '';
     };
   });
