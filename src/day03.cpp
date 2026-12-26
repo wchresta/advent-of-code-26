@@ -3,8 +3,8 @@
 #include <absl/status/status_macros.h>
 #include <absl/status/statusor.h>
 #include <absl/strings/str_format.h>
-#include <absl/strings/str_split.h>
 #include <absl/strings/string_view.h>
+#include <absl/types/span.h>
 
 #include <string>
 #include <vector>
@@ -12,6 +12,7 @@
 #include "core.h"
 
 namespace day03 {
+using absl::Span;
 using absl::StatusOr;
 using absl::StrFormat;
 using absl::string_view;
@@ -20,22 +21,15 @@ using std::vector;
 
 class Map {
  public:
-  static StatusOr<Map> FromString(string_view str) {
+  static StatusOr<Map> FromRows(Span<const vector<bool>> rows) {
     Map m;
-    vector<string> lines = absl::StrSplit(str, "\n");
-    for (auto line : lines) {
-      if (line == "") continue;
+    for (const vector<bool>& row : rows) {
       if (m.size_ == 0) {
-        m.size_ = line.size();
-      } else if (m.size_ != line.size()) {
+        m.size_ = row.size();
+      } else if (m.size_ != row.size()) {
         return absl::InvalidArgumentError(StrFormat("Not all lines have width %d", m.size_));
       }
-
-      vector<bool> new_row;
-      for (int x = 0; x < m.size_; ++x) {
-        new_row.push_back(line[x] == '#');
-      }
-      m.data_.push_back(new_row);
+      m.data_.push_back(row);
     }
     if (m.data_.size() != m.size_) {
       return absl::InvalidArgumentError(StrFormat("Input does not have %d height", m.size_));
@@ -102,13 +96,27 @@ string solveDay() {
   return StrFormat("%s\n%s", part1, part2);
 }
 
+StatusOr<vector<bool>> solve_line(string_view line) {
+  vector<bool> row;
+  for (char c : line) row.push_back(c == '#');
+  return row;
+}
+
 StatusOr<string> solve1(string_view input) {
-  ABSL_ASSIGN_OR_RETURN(Map m, Map::FromString(input));
+  return core::SolveLines<vector<bool>>(input, solve_line, solve1_agg);
+}
+
+StatusOr<string> solve1_agg(Span<const vector<bool>> rows) {
+  ABSL_ASSIGN_OR_RETURN(Map m, Map::FromRows(rows));
   return StrFormat("%d", m.CountStraightSquares());
 }
 
 StatusOr<string> solve2(string_view input) {
-  ABSL_ASSIGN_OR_RETURN(Map m, Map::FromString(input));
+  return core::SolveLines<vector<bool>>(input, solve_line, solve2_agg);
+}
+
+StatusOr<string> solve2_agg(Span<const vector<bool>> rows) {
+  ABSL_ASSIGN_OR_RETURN(Map m, Map::FromRows(rows));
   return StrFormat("%d", m.CountSquares());
 }
 }  // namespace day03

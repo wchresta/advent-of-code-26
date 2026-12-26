@@ -3,8 +3,10 @@
 #include <absl/container/flat_hash_map.h>
 #include <absl/status/status_macros.h>
 #include <absl/status/statusor.h>
+#include <absl/strings/numbers.h>
 #include <absl/strings/str_format.h>
 #include <absl/strings/string_view.h>
+#include <absl/types/span.h>
 
 #include <string>
 #include <vector>
@@ -12,6 +14,7 @@
 #include "core.h"
 
 namespace day01 {
+using absl::Span;
 using absl::StatusOr;
 using absl::StrFormat;
 using absl::string_view;
@@ -21,7 +24,18 @@ using std::vector;
 string solveDay() { return core::SolveFile("day01", solve); }
 
 StatusOr<string> solve(string_view input) {
-  ABSL_ASSIGN_OR_RETURN(vector<int> nums, core::FromIntLines(string(input)));
+  return core::SolveLines<int>(input, solve_line, solve_agg);
+}
+
+StatusOr<int> solve_line(string_view line) {
+  int num = 0;
+  if (!absl::SimpleAtoi(line, &num)) {
+    return absl::InvalidArgumentError(StrFormat("Line `%s` is not a number", line));
+  }
+  return num;
+}
+
+StatusOr<string> solve_agg(Span<const int> nums) {
   if (nums.size() < 3) return absl::InvalidArgumentError("Need at least 3 numbers");
 
   absl::flat_hash_map<int, int> num_counts;

@@ -54,20 +54,28 @@ string solveDay() {
   return StrFormat("%s\n%s", part1, part2);
 }
 
-StatusOr<string> solve1(string_view program) {
+StatusOr<string> solve1(string_view input) {
+  return core::SolveLines<int>(input, solve1_line, core::SumAgg);
+}
+
+StatusOr<int> solve1_line(string_view program) {
   Robot r;
   int total_dist = 0;
   for (char next : program) {
     ABSL_ASSIGN_OR_RETURN(auto dist, r.StepTo(next));
     total_dist += dist;
   }
-  return StrFormat("%d", total_dist);
+  return total_dist;
 }
 
-StatusOr<string> solve2(string_view program) {
+StatusOr<string> solve2(string_view input) {
+  return core::SolveLines<int>(input, solve2_line, core::SumAgg);
+}
+
+StatusOr<int> solve2_line(string_view program) {
   string sorted_program(program);
   std::sort(sorted_program.begin(), sorted_program.end(),
             [](const char a, const char b) { return kSortValue.at(a) < kSortValue.at(b); });
-  return solve1(sorted_program);
+  return solve1_line(sorted_program);
 }
 }  // namespace day02

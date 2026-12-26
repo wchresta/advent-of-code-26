@@ -1,25 +1,38 @@
 #include "day00.h"
 
-#include <absl/status/statusor.h>
 #include <absl/status/status_macros.h>
+#include <absl/status/statusor.h>
+#include <absl/strings/str_format.h>
+#include <absl/strings/string_view.h>
 
 #include <string>
+#include <vector>
 
 #include "core.h"
 
 namespace day00 {
+using absl::StatusOr;
+using absl::StrFormat;
+using absl::string_view;
+using std::string;
+using std::vector;
 
-std::string solveDay() {
-  auto part1 = core::SolveInput("day00", solve1);
-  auto part2 = core::SolveInput("day00", solve2);
-  return absl::StrFormat("%s\n%s", part1, part2);
+string solveDay() {
+  auto part1 = core::SolveFile("day00", solve1);
+  auto part2 = core::SolveFile("day00", solve2);
+  return StrFormat("%s\n%s", part1, part2);
 }
 
-absl::StatusOr<std::string> solve1(const std::string& input) {
-  return absl::StrFormat("%s", "OUT");
+StatusOr<string> solve1(string_view input) {
+  return core::SolveLines<int>(input, solve1_line, core::SumAgg);
 }
 
-absl::StatusOr<std::string> solve2(const std::string& input) {
-  return absl::StrFormat("%s", "OUT");
+StatusOr<int> solve1_line(string_view line) { return 0; }
+
+StatusOr<string> solve2(string_view input) {
+  return core::SolveLines<int>(input, solve2_line, core::SumAgg);
 }
+
+StatusOr<int> solve2_line(string_view line) { return 0; }
+
 }  // namespace day00

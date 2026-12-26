@@ -34,11 +34,11 @@ string SolveFile(const string&, StatusSolver);
 
 template <typename T>
 StatusOr<string> SolveLines(string_view input, LineSolver<T> solver, LineAggregator<T> agg) {
-  auto lines = StrSplit(input, '\n');
+  auto lines = StrSplit(input, '\n', absl::SkipEmpty());
   vector<T> line_results;
   for (auto line : lines) {
     ABSL_ASSIGN_OR_RETURN(T line_result, solver(line));
-    line_results.push_back(line_result);
+    line_results.push_back(std::move(line_result));
   }
   return agg(line_results);
 }
