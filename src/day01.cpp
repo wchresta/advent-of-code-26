@@ -4,6 +4,7 @@
 #include <absl/status/status_macros.h>
 #include <absl/status/statusor.h>
 #include <absl/strings/str_format.h>
+#include <absl/strings/string_view.h>
 
 #include <string>
 #include <vector>
@@ -11,18 +12,23 @@
 #include "core.h"
 
 namespace day01 {
+using absl::StatusOr;
+using absl::StrFormat;
+using absl::string_view;
+using std::string;
+using std::vector;
 
-std::string solveDay() { return core::SolveInput("day01", solve); }
+string solveDay() { return core::SolveFile("day01", solve); }
 
-absl::StatusOr<std::string> solve(const std::string& input) {
-  ABSL_ASSIGN_OR_RETURN(std::vector<int> nums, core::FromIntLines(input));
+StatusOr<string> solve(string_view input) {
+  ABSL_ASSIGN_OR_RETURN(vector<int> nums, core::FromIntLines(string(input)));
   if (nums.size() < 3) return absl::InvalidArgumentError("Need at least 3 numbers");
 
   absl::flat_hash_map<int, int> num_counts;
   for (int num : nums) {
     num_counts[num]++;
   }
-  std::vector<std::pair<int, int>> entries(num_counts.begin(), num_counts.end());
+  vector<std::pair<int, int>> entries(num_counts.begin(), num_counts.end());
   std::partial_sort(entries.begin(), entries.begin() + 3, entries.end(),
                     [](const auto& a, const auto& b) { return a.second > b.second; });
   auto max_product = 1;
@@ -33,7 +39,7 @@ absl::StatusOr<std::string> solve(const std::string& input) {
   auto min_product = 1;
   for (int i = 0; i < 3; ++i) min_product *= entries[i].first;
 
-  return absl::StrFormat("%d\n%d", max_product, min_product);
+  return StrFormat("%d\n%d", max_product, min_product);
 }
 
 }  // namespace day01

@@ -2,5 +2,13 @@
     "nixEnvSelector.nixFile": "${workspaceFolder}/flake.nix",
     "nixEnvSelector.useFlakes": true,
     "nixEnvSelector.flakeShell": "default",
-    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "clangd.arguments": [
+    "--compile-commands-dir=${workspaceFolder}/build/dev",
+    // let clangd ask nix's g++ wrapper where libstdc++ and abseil headers live
+    "--query-driver=/nix/store/*-gcc-wrapper-*/bin/g++",
+    "--background-index",
+    "--header-insertion=never"
+    ]
 }

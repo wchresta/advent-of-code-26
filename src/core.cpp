@@ -1,5 +1,6 @@
 #include "core.h"
 
+#include <absl/algorithm/container.h>
 #include <absl/status/status_macros.h>
 #include <absl/status/statusor.h>
 #include <absl/strings/numbers.h>
@@ -10,40 +11,50 @@
 #include <vector>
 
 namespace core {
-absl::StatusOr<std::vector<int>> FromIntLines(const std::string& str) {
-  std::vector<int> ints;
-  auto lines = absl::StrSplit(str, '\n');
+using absl::StatusOr;
+using absl::StrFormat;
+using absl::StrSplit;
+using std::string;
+using std::vector;
+
+StatusOr<vector<int>> FromIntLines(const string& str) {
+  vector<int> ints;
+  auto lines = StrSplit(str, '\n');
   for (auto line : lines) {
     int num = 0;
     if (line == "") continue;
     if (!absl::SimpleAtoi(line, &num)) {
-      return absl::InvalidArgumentError(absl::StrFormat("Line `%s` is not a number", line));
+      return absl::InvalidArgumentError(StrFormat("Line `%s` is not a number", line));
     }
     ints.push_back(num);
   }
   return ints;
 }
 
-absl::StatusOr<std::string> ReadInput(const std::string& name) {
-  auto path = absl::StrFormat("inputs/%s", name);
+StatusOr<string> ReadFile(const string& name) {
+  auto path = StrFormat("inputs/%s", name);
   std::ifstream file(path);
   if (!file.is_open()) {
-    return absl::NotFoundError(absl::StrFormat("file `%s` not found", path));
+    return absl::NotFoundError(StrFormat("file `%s` not found", path));
   }
   std::stringstream ss;
   ss << file.rdbuf();
   return ss.str();
 }
 
-absl::StatusOr<std::vector<int>> ReadIntLines(const std::string& name) {
-  ABSL_ASSIGN_OR_RETURN(auto input, ReadInput(name));
+StatusOr<vector<int>> ReadIntsFromFile(const string& name) {
+  ABSL_ASSIGN_OR_RETURN(auto input, ReadFile(name));
   return FromIntLines(input);
 }
 
-std::string SolveInput(const std::string& name, StatusSolver solve) {
-  auto input = core::ReadInput(name);
-  if (!input.ok()) return absl::StrFormat("InputError: %v", input.status().message());
+string SolveFile(const string& name, StatusSolver solve) {
+  auto input = core::ReadFile(name);
+  if (!input.ok()) return StrFormat("InputError: %v", input.status().message());
   auto soln = solve(input.value());
-  return soln.value_or(absl::StrFormat("SolveError: %v", soln.status().message()));
+  return soln.value_or(StrFormat("SolveError: %v", soln.status().message()));
+}
+
+StatusOr<string> SumAgg(Span<const int> nums) {
+  return StrFormat("%d", absl::c_accumulate(nums, 0));
 }
 }  // namespace core

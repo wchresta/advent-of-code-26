@@ -1,17 +1,47 @@
 #pragma once
 
+#include <absl/functional/function_ref.h>
+#include <absl/status/status_macros.h>
 #include <absl/status/statusor.h>
+#include <absl/strings/str_split.h>
+#include <absl/strings/string_view.h>
 
 #include <string>
 #include <vector>
 
 namespace core {
-using StatusSolver = absl::StatusOr<std::string>(const std::string&);
+using absl::FunctionRef;
+using absl::Span;
+using absl::StatusOr;
+using absl::string_view;
+using absl::StrSplit;
+using std::string;
+using std::vector;
 
-absl::StatusOr<std::vector<int>> FromIntLines(const std::string& str);
+using StatusSolver = FunctionRef<StatusOr<string>(string_view)>;
 
-absl::StatusOr<std::string> ReadInput(const std::string& name);
-absl::StatusOr<std::vector<int>> ReadIntLines(const std::string& name);
+template <typename T>
+using LineSolver = StatusOr<T>(string_view);
+template <typename T>
+using LineAggregator = StatusOr<string>(Span<const T>);
 
-std::string SolveInput(const std::string& name, StatusSolver solver);
+StatusOr<std::vector<int>> FromIntLines(const string&);
+
+StatusOr<string> ReadFile(const string&);
+StatusOr<std::vector<int>> ReadIntsFromFile(const string&);
+
+string SolveFile(const string&, StatusSolver);
+
+template <typename T>
+StatusOr<string> SolveLines(string_view input, LineSolver<T> solver, LineAggregator<T> agg) {
+  auto lines = StrSplit(input, '\n');
+  vector<T> line_results;
+  for (auto line : lines) {
+    ABSL_ASSIGN_OR_RETURN(T line_result, solver(line));
+    line_results.push_back(line_result);
+  }
+  return agg(line_results);
+}
+
+StatusOr<string> SumAgg(Span<const int>);
 }  // namespace core

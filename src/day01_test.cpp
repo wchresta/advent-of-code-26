@@ -5,6 +5,7 @@
 
 namespace day01 {
 namespace {
+using absl_testing::IsOkAndHolds;
 
 const std::string TEST_INPUT = R"(57
 57
@@ -30,7 +31,7 @@ const std::string TEST_INPUT = R"(57
 )";
 
 TEST(Day01Test, SolveReturnsSomething) {
-  EXPECT_THAT(day01::solve(TEST_INPUT), absl_testing::IsOkAndHolds("186276\n193050"));
+  EXPECT_THAT(day01::solve(TEST_INPUT), IsOkAndHolds("186276\n193050"));
 }
 
 }  // namespace

@@ -1,11 +1,16 @@
 #pragma once
 
 #include <absl/status/statusor.h>
+#include <absl/strings/string_view.h>
 
 #include <string>
 
 namespace day03 {
-std::string solveDay();
-absl::StatusOr<std::string> solve1(const std::string&);
-absl::StatusOr<std::string> solve2(const std::string&);
+using absl::StatusOr;
+using absl::string_view;
+using std::string;
+
+string solveDay();
+StatusOr<string> solve1(string_view);
+StatusOr<string> solve2(string_view);
 }  // namespace day03
