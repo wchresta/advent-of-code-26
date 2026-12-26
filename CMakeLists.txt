@@ -1,11 +1,13 @@
 cmake_minimum_required(VERSION 3.10)
 project(aoc26 VERSION 0.1 LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(GoogleTest)
 
 add_library(core src/core.cpp)
 target_include_directories(core PUBLIC include)
-target_compile_features(core PUBLIC cxx_std_17)
+target_compile_features(core PUBLIC cxx_std_20)
 
 find_package(absl REQUIRED)
 find_package(GTest REQUIRED)
@@ -23,7 +25,7 @@ target_link_libraries(core PUBLIC
 function(make_day day)
   add_library("${day}" "src/${day}.cpp" "src/${day}.h")
   target_link_libraries("${day}" PUBLIC core)
-  target_compile_features("${day}" PUBLIC cxx_std_17)
+  target_compile_features("${day}" PUBLIC cxx_std_20)
 
   add_executable("${day}_main" "src/${day}_main.cpp")
   target_link_libraries("${day}_main" PRIVATE "${day}")
@@ -37,3 +39,4 @@ endfunction()
 make_day(day01)
 make_day(day02)
 make_day(day03)
+make_day(day04)
