@@ -25,6 +25,11 @@ using LineSolver = StatusOr<T>(string_view);
 template <typename T>
 using LineAggregator = StatusOr<string>(Span<const T>);
 
+template <typename T>
+using Parser = StatusOr<T>(string_view);
+template <typename T>
+using PSolver = StatusOr<string>(T);
+
 StatusOr<std::vector<int>> FromIntLines(const string&);
 
 StatusOr<string> ReadFile(const string&);
@@ -40,7 +45,13 @@ StatusOr<string> SolveLines(string_view input, LineSolver<T> solver, LineAggrega
     ABSL_ASSIGN_OR_RETURN(T line_result, solver(line));
     line_results.push_back(std::move(line_result));
   }
-  return agg(line_results);
+  return agg(std::move(line_results));
+}
+
+template <typename T>
+StatusOr<string> ParseSolve(string_view input, Parser<T> parse, PSolver<T> solve) {
+  ABSL_ASSIGN_OR_RETURN(T val, parse(input), _.SetAppend() << "during parsing");
+  return solve(std::move(val));
 }
 
 StatusOr<string> SumAgg(Span<const int>);

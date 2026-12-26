@@ -19,6 +19,7 @@ target_link_libraries(core PUBLIC
   absl::log
   absl::status
   absl::statusor
+  absl::status_macros
   absl::time
 )
 
@@ -40,3 +41,4 @@ make_day(day01)
 make_day(day02)
 make_day(day03)
 make_day(day04)
+make_day(day05)
