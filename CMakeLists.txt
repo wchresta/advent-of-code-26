@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(GoogleTest)
 
-add_library(core src/core.cpp)
+add_library(core src/core.h src/core.cpp src/parser.h src/parser.cpp)
 target_include_directories(core PUBLIC include)
 target_compile_features(core PUBLIC cxx_std_20)
 
@@ -22,6 +22,10 @@ target_link_libraries(core PUBLIC
   absl::status_macros
   absl::time
 )
+
+add_executable(parser_test src/parser_test.cpp)
+target_link_libraries(parser_test PRIVATE core absl::status_matchers GTest::gtest_main GTest::gmock)
+gtest_discover_tests(parser_test)
 
 function(make_day day)
   add_library("${day}" "src/${day}.cpp" "src/${day}.h")

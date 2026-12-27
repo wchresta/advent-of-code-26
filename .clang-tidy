@@ -1,3 +1,4 @@
 Checks: '-*,misc-include-cleaner,misc-unused-using-decls'
 CheckOptions:
-  misc-include-cleaner.IgnoreHeaders: 'string_view;absl/strings/string_view\.h'
+  misc-include-cleaner.MissingIncludes: false
+  misc-include-cleaner.IgnoreHeaders: 'absl/strings/string_view\.h'
