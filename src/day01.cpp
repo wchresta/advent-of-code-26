@@ -24,13 +24,13 @@ using absl::string_view;
 using std::string;
 using std::vector;
 
-string solveDay() { return core::SolveFile("day01", solve); }
+string SolveDay() { return core::SolveFile("day01", Solve); }
 
-StatusOr<string> solve(string_view input) {
-  return core::SolveLines<int>(input, solve_line, solve_agg);
+StatusOr<string> Solve(string_view input) {
+  return core::SolveLines<int>(input, SolveLine, SolveAgg);
 }
 
-StatusOr<int> solve_line(string_view line) {
+StatusOr<int> SolveLine(string_view line) {
   int num = 0;
   if (!absl::SimpleAtoi(line, &num)) {
     return absl::InvalidArgumentError(StrFormat("Line `%s` is not a number", line));
@@ -38,7 +38,7 @@ StatusOr<int> solve_line(string_view line) {
   return num;
 }
 
-StatusOr<string> solve_agg(Span<const int> nums) {
+StatusOr<string> SolveAgg(Span<const int> nums) {
   if (nums.size() < 3) return absl::InvalidArgumentError("Need at least 3 numbers");
 
   absl::flat_hash_map<int, int> num_counts;

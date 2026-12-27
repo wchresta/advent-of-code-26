@@ -52,17 +52,17 @@ class Robot {
   int pos_ = 0;
 };
 
-string solveDay() {
-  auto part1 = core::SolveFile("day02", solve1);
-  auto part2 = core::SolveFile("day02", solve2);
+string SolveDay() {
+  auto part1 = core::SolveFile("day02", Solve1);
+  auto part2 = core::SolveFile("day02", Solve2);
   return StrFormat("%s\n%s", part1, part2);
 }
 
-StatusOr<string> solve1(string_view input) {
-  return core::SolveLines<int>(input, solve1_line, core::SumAgg);
+StatusOr<string> Solve1(string_view input) {
+  return core::SolveLines<int>(input, Solve1Line, core::SumAgg);
 }
 
-StatusOr<int> solve1_line(string_view program) {
+StatusOr<int> Solve1Line(string_view program) {
   Robot r;
   int total_dist = 0;
   for (char next : program) {
@@ -72,14 +72,14 @@ StatusOr<int> solve1_line(string_view program) {
   return total_dist;
 }
 
-StatusOr<string> solve2(string_view input) {
-  return core::SolveLines<int>(input, solve2_line, core::SumAgg);
+StatusOr<string> Solve2(string_view input) {
+  return core::SolveLines<int>(input, Solve2Line, core::SumAgg);
 }
 
-StatusOr<int> solve2_line(string_view program) {
+StatusOr<int> Solve2Line(string_view program) {
   string sorted_program(program);
   std::sort(sorted_program.begin(), sorted_program.end(),
             [](const char a, const char b) { return kSortValue.at(a) < kSortValue.at(b); });
-  return solve1_line(sorted_program);
+  return Solve1Line(sorted_program);
 }
 }  // namespace day02

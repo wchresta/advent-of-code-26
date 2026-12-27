@@ -93,32 +93,32 @@ class Map {
   vector<vector<bool>> data_ = {};
 };
 
-string solveDay() {
-  auto part1 = core::SolveFile("day03", solve1);
-  auto part2 = core::SolveFile("day03", solve2);
+string SolveDay() {
+  auto part1 = core::SolveFile("day03", Solve1);
+  auto part2 = core::SolveFile("day03", Solve2);
   return StrFormat("%s\n%s", part1, part2);
 }
 
-StatusOr<vector<bool>> solve_line(string_view line) {
+StatusOr<vector<bool>> SolveLine(string_view line) {
   vector<bool> row;
   for (char c : line) row.push_back(c == '#');
   return row;
 }
 
-StatusOr<string> solve1(string_view input) {
-  return core::SolveLines<vector<bool>>(input, solve_line, solve1_agg);
+StatusOr<string> Solve1(string_view input) {
+  return core::SolveLines<vector<bool>>(input, SolveLine, Solve1Agg);
 }
 
-StatusOr<string> solve1_agg(Span<const vector<bool>> rows) {
+StatusOr<string> Solve1Agg(Span<const vector<bool>> rows) {
   ABSL_ASSIGN_OR_RETURN(Map m, Map::FromRows(rows));
   return StrFormat("%d", m.CountStraightSquares());
 }
 
-StatusOr<string> solve2(string_view input) {
-  return core::SolveLines<vector<bool>>(input, solve_line, solve2_agg);
+StatusOr<string> Solve2(string_view input) {
+  return core::SolveLines<vector<bool>>(input, SolveLine, Solve2Agg);
 }
 
-StatusOr<string> solve2_agg(Span<const vector<bool>> rows) {
+StatusOr<string> Solve2Agg(Span<const vector<bool>> rows) {
   ABSL_ASSIGN_OR_RETURN(Map m, Map::FromRows(rows));
   return StrFormat("%d", m.CountSquares());
 }

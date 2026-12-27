@@ -19,29 +19,29 @@ using absl::StrSplit;
 using std::string;
 using std::vector;
 
-string solveDay() {
-  auto part1 = core::SolveFile("day00", solve1);
-  auto part2 = core::SolveFile("day00", solve2);
+string SolveDay() {
+  auto part1 = core::SolveFile("day00", Solve1);
+  auto part2 = core::SolveFile("day00", Solve2);
   return StrFormat("%s\n%s", part1, part2);
 }
 
 // Views into the input text: only valid while the input string is alive.
 using Input = vector<string_view>;
 
-StatusOr<Input> parseInput(string_view input) {
+StatusOr<Input> ParseInput(string_view input) {
   return Input(StrSplit(input, '\n', absl::SkipEmpty()));
 }
 
-StatusOr<string> pSolve1(Input input) { return StrFormat("%d", 0); }
+StatusOr<string> PSolve1(Input input) { return StrFormat("%d", 0); }
 
-StatusOr<string> solve1(string_view input) {
-  return core::ParseSolve(input, parseInput, pSolve1);
+StatusOr<string> Solve1(string_view input) {
+  return core::ParseSolve(input, ParseInput, PSolve1);
 }
 
-StatusOr<string> pSolve2(Input input) { return StrFormat("%d", 0); }
+StatusOr<string> PSolve2(Input input) { return StrFormat("%d", 0); }
 
-StatusOr<string> solve2(string_view input) {
-  return core::ParseSolve(input, parseInput, pSolve2);
+StatusOr<string> Solve2(string_view input) {
+  return core::ParseSolve(input, ParseInput, PSolve2);
 }
 
 }  // namespace day00

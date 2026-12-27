@@ -14,12 +14,12 @@ using absl::string_view;
 using std::string;
 using std::vector;
 
-string solveDay();
-StatusOr<vector<bool>> solve_line(string_view);
+string SolveDay();
+StatusOr<vector<bool>> SolveLine(string_view);
 
-StatusOr<string> solve1(string_view);
-StatusOr<string> solve1_agg(Span<const vector<bool>>);
+StatusOr<string> Solve1(string_view);
+StatusOr<string> Solve1Agg(Span<const vector<bool>>);
 
-StatusOr<string> solve2(string_view);
-StatusOr<string> solve2_agg(Span<const vector<bool>>);
+StatusOr<string> Solve2(string_view);
+StatusOr<string> Solve2Agg(Span<const vector<bool>>);
 }  // namespace day03

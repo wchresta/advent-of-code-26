@@ -1,33 +1,36 @@
 #pragma once
 
+#include <absl/functional/function_ref.h>
 #include <absl/status/statusor.h>
 #include <absl/strings/numbers.h>
 #include <absl/strings/str_format.h>
 #include <absl/strings/string_view.h>
-#include <absl/functional/function_ref.h>
 
 #include <optional>
+#include <span>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <variant>
-#include <span>
-#include <tuple>
 
 namespace core::parser {
+using absl::FunctionRef;
 using absl::StatusOr;
 using absl::StrFormat;
 using absl::string_view;
-using absl::FunctionRef;
 using std::monostate;
-using std::optional;
-using std::string;
-using std::vector;
-using std::span;
 using std::move;
+using std::optional;
+using std::span;
+using std::string;
 using std::tuple;
+using std::vector;
 
 template <typename A>
-struct Success { A value; string_view rest; };
+struct Success {
+  A value;
+  string_view rest;
+};
 
 template <typename A>
 using Reply = optional<Success<A>>;
@@ -36,13 +39,13 @@ using Reply = optional<Success<A>>;
 template <typename A>
 class Parser {
  public:
-   std::function<Reply<A>(string_view)> run;
+  std::function<Reply<A>(string_view)> run;
 };
 
 template <typename... As>
 Parser<tuple<As...>> Seq(Parser<As>... ps) {
   using R = tuple<As...>;
-  return Parser<R>([...ps = move(ps)](string_view s) -> Reply<R>{
+  return Parser<R>([... ps = move(ps)](string_view s) -> Reply<R> {
     tuple<optional<As>...> slots;
 
     auto step = [&](const auto& p, auto& slot) -> bool {
@@ -53,10 +56,12 @@ Parser<tuple<As...>> Seq(Parser<As>... ps) {
       return true;
     };
 
-    return std::apply([&](auto&... slot) -> Reply<R> {
-      if (!(step(ps, slot) && ...)) return std::nullopt;
-      return Success(R{std::move(*slot)...}, s);
-    }, slots);
+    return std::apply(
+        [&](auto&... slot) -> Reply<R> {
+          if (!(step(ps, slot) && ...)) return std::nullopt;
+          return Success(R{std::move(*slot)...}, s);
+        },
+        slots);
   });
 }
 
@@ -100,10 +105,10 @@ Parser<vector<A>> Many(Parser<A> p) {
   return Parser<vector<A>>([p = move(p)](string_view s) -> Reply<vector<A>> {
     vector<A> as;
     while (true) {
-        Reply<A> result = p.run(s);
-        if (!result) return Success(std::move(as), s);
-        as.push_back(std::move(result->value));
-        s = result->rest;
+      Reply<A> result = p.run(s);
+      if (!result) return Success(std::move(as), s);
+      as.push_back(std::move(result->value));
+      s = result->rest;
     }
   });
 }

@@ -28,9 +28,9 @@ using std::string;
 using std::variant;
 using std::vector;
 
-string solveDay() {
-  auto part1 = core::SolveFile("day05", solve1);
-  auto part2 = core::SolveFile("day05", solve2);
+string SolveDay() {
+  auto part1 = core::SolveFile("day05", Solve1);
+  auto part2 = core::SolveFile("day05", Solve2);
   return StrFormat("%s\n%s", part1, part2);
 }
 struct App {
@@ -113,7 +113,7 @@ StatusOr<int> Apply(int status, const Button& btn) {
                     btn);
 }
 
-StatusOr<int> parseInt(string_view input) {
+StatusOr<int> ParseInt(string_view input) {
   int val;
   if (!absl::SimpleAtoi(input, &val)) {
     return absl::InvalidArgumentError(StrFormat("Unable to parse %s as a number", input));
@@ -121,16 +121,16 @@ StatusOr<int> parseInt(string_view input) {
   return val;
 }
 
-StatusOr<Button> parseButton(string_view input) {
+StatusOr<Button> ParseButton(string_view input) {
   if (input == "[oct]") return Oct();
   if (input == "[bksp]") return Bkp();
 
   if (input.starts_with("[*")) {
-    ABSL_ASSIGN_OR_RETURN(auto val, parseInt(input.substr(2, 1)));
+    ABSL_ASSIGN_OR_RETURN(auto val, ParseInt(input.substr(2, 1)));
     return Mul(val);
   }
   if (input.starts_with("[/")) {
-    ABSL_ASSIGN_OR_RETURN(auto val, parseInt(input.substr(2, 1)));
+    ABSL_ASSIGN_OR_RETURN(auto val, ParseInt(input.substr(2, 1)));
     if (val == 0) {
       return absl::InvalidArgumentError("Cannot use 0 as a divisor for button");
     }
@@ -138,30 +138,30 @@ StatusOr<Button> parseButton(string_view input) {
   }
   // Only [A->B] is left now
   if (input.substr(2, 2) == "->") {
-    ABSL_ASSIGN_OR_RETURN(auto from, parseInt(input.substr(1, 1)));
-    ABSL_ASSIGN_OR_RETURN(auto to, parseInt(input.substr(4, 1)));
+    ABSL_ASSIGN_OR_RETURN(auto from, ParseInt(input.substr(1, 1)));
+    ABSL_ASSIGN_OR_RETURN(auto to, ParseInt(input.substr(4, 1)));
     return Rep(from, to);
   }
 
   if (input.size() == 3 && input[0] == '[' && input[2] == ']') {
-    ABSL_ASSIGN_OR_RETURN(auto val, parseInt(input.substr(1, 1)));
+    ABSL_ASSIGN_OR_RETURN(auto val, ParseInt(input.substr(1, 1)));
     return App(val);
   }
 
   return absl::InvalidArgumentError(StrFormat("Unable to parse button %s", input));
 }
 
-StatusOr<vector<Button>> parseButtons(string_view input) {
+StatusOr<vector<Button>> ParseButtons(string_view input) {
   auto but_string = StrSplit(input, " ", absl::SkipEmpty());
   vector<Button> buttons;
   for (auto bs : but_string) {
-    ABSL_ASSIGN_OR_RETURN(Button but, parseButton(bs));
+    ABSL_ASSIGN_OR_RETURN(Button but, ParseButton(bs));
     buttons.push_back(std::move(but));
   }
   return buttons;
 }
 
-StatusOr<string> pSolve1(vector<Button> btns) {
+StatusOr<string> PSolve1(vector<Button> btns) {
   flat_hash_set<int> seen;
   for (auto b1 : btns) {
     for (auto b2 : btns) {
@@ -180,11 +180,11 @@ StatusOr<string> pSolve1(vector<Button> btns) {
   return StrFormat("%d", sum);
 }
 
-StatusOr<string> solve1(string_view input) {
-  return core::ParseSolve(input, parseButtons, pSolve1);
+StatusOr<string> Solve1(string_view input) {
+  return core::ParseSolve(input, ParseButtons, PSolve1);
 }
 
-StatusOr<string> pSolve2(vector<Button> btns) {
+StatusOr<string> PSolve2(vector<Button> btns) {
   flat_hash_set<int> seen;
 
   vector<int> queue({0});
@@ -204,8 +204,8 @@ StatusOr<string> pSolve2(vector<Button> btns) {
   return StrFormat("%d", sum);
 }
 
-StatusOr<string> solve2(string_view input) {
-  return core::ParseSolve(input, parseButtons, pSolve2);
+StatusOr<string> Solve2(string_view input) {
+  return core::ParseSolve(input, ParseButtons, PSolve2);
 }
 
 }  // namespace day05

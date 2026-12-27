@@ -1,4 +1,7 @@
-Checks: '-*,misc-include-cleaner,misc-unused-using-decls'
+Checks: '-*,misc-include-cleaner,misc-unused-using-decls,readability-identifier-naming'
 CheckOptions:
-  misc-include-cleaner.MissingIncludes: false
-  misc-include-cleaner.IgnoreHeaders: 'absl/strings/string_view\.h'
+  readability-identifier-naming.FunctionCase: CamelCase
+  readability-identifier-naming.ClassCase: CamelCase
+  readability-identifier-naming.StructCase: CamelCase
+  readability-identifier-naming.MemberCase: lower_case
+  readability-identifier-naming.VariableCase: lower_case

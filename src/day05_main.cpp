@@ -3,6 +3,6 @@
 #include "day05.h"
 
 int main() {
-  std::cout << day05::solveDay() << std::endl;
+  std::cout << day05::SolveDay() << std::endl;
   return 0;
 }

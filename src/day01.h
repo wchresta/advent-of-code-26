@@ -12,10 +12,10 @@ using absl::StatusOr;
 using absl::string_view;
 using std::string;
 
-string solveDay();
+string SolveDay();
 
-StatusOr<string> solve(string_view);
-StatusOr<int> solve_line(string_view);
-StatusOr<string> solve_agg(Span<const int>);
+StatusOr<string> Solve(string_view);
+StatusOr<int> SolveLine(string_view);
+StatusOr<string> SolveAgg(Span<const int>);
 
 }  // namespace day01

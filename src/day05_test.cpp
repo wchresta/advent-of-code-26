@@ -13,10 +13,10 @@ namespace {
 const std::string kTestInput = "[9] [*9] [/2] [1->9] [oct] [bksp]";
 
 TEST(Day05Test, Solve1ReturnsCorrectValue) {
-  EXPECT_THAT(solve1(kTestInput), absl_testing::IsOkAndHolds("4268"));
+  EXPECT_THAT(Solve1(kTestInput), absl_testing::IsOkAndHolds("4268"));
 }
 TEST(Day05Test, Solve2ReturnsCorrectValue) {
-  EXPECT_THAT(solve2(kTestInput), absl_testing::IsOkAndHolds("35332647"));
+  EXPECT_THAT(Solve2(kTestInput), absl_testing::IsOkAndHolds("35332647"));
 }
 }  // namespace
 }  // namespace day05

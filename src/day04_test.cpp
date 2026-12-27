@@ -34,10 +34,10 @@ b?g??
 ?r??v?r)";
 
 TEST(Day04Test, Solve1ReturnsCorrectValue) {
-  EXPECT_THAT(solve1(kPart1), absl_testing::IsOkAndHolds("16"));
+  EXPECT_THAT(Solve1(kPart1), absl_testing::IsOkAndHolds("16"));
 }
 TEST(Day04Test, Solve2ReturnsCorrectValue) {
-  EXPECT_THAT(solve2(kPart2), absl_testing::IsOkAndHolds("16"));
+  EXPECT_THAT(Solve2(kPart2), absl_testing::IsOkAndHolds("16"));
 }
 }  // namespace
 }  // namespace day04

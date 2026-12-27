@@ -22,17 +22,17 @@ using std::optional;
 using std::string;
 using std::vector;
 
-string solveDay() {
-  auto part1 = core::SolveFile("day04", solve1);
-  auto part2 = core::SolveFile("day04", solve2);
+string SolveDay() {
+  auto part1 = core::SolveFile("day04", Solve1);
+  auto part2 = core::SolveFile("day04", Solve2);
   return StrFormat("%s\n%s", part1, part2);
 }
 
-StatusOr<string> solve1(string_view input) {
-  return core::SolveLines<int>(input, solve1_line, core::SumAgg);
+StatusOr<string> Solve1(string_view input) {
+  return core::SolveLines<int>(input, Solve1Line, core::SumAgg);
 }
 
-optional<vector<char>> find_len_block(string_view line, int len) {
+optional<vector<char>> FindLenBlock(string_view line, int len) {
   vector<char> block(len, '?');
 
   for (int i = 0; i < line.size(); ++i) {
@@ -53,9 +53,9 @@ optional<vector<char>> find_len_block(string_view line, int len) {
   return std::move(block);
 }
 
-StatusOr<int> solve1_line(string_view line) {
+StatusOr<int> Solve1Line(string_view line) {
   for (int len = 1; len < line.size(); ++len) {
-    auto block = find_len_block(line, len);
+    auto block = FindLenBlock(line, len);
     if (block.has_value()) {
       return block->size();
     }
@@ -64,9 +64,9 @@ StatusOr<int> solve1_line(string_view line) {
   return line.size();
 }
 
-StatusOr<string> solve2(string_view input) {
+StatusOr<string> Solve2(string_view input) {
   auto long_line = StrReplaceAll(input, {{"\n", ""}});
-  auto soln = solve1_line(long_line);
+  auto soln = Solve1Line(long_line);
   if (soln.ok()) {
     return StrFormat("%d", *soln);
   }

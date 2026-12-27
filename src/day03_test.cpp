@@ -92,7 +92,7 @@ const std::unordered_map<string, string> kTestCases1 = {
 
 TEST(Day03Test, Solve1ReturnsCorrectValue) {
   for (auto tc : kTestCases1) {
-    EXPECT_THAT(solve1(tc.first), IsOkAndHolds(tc.second))
+    EXPECT_THAT(Solve1(tc.first), IsOkAndHolds(tc.second))
         << tc.first << " should be " << tc.second;
   }
 }
@@ -166,7 +166,7 @@ const std::unordered_map<string, string> kTestCases2 = {
 
 TEST(Day03Test, Solve2ReturnsCorrectValue) {
   for (auto tc : kTestCases2) {
-    EXPECT_THAT(solve2(tc.first), IsOkAndHolds(tc.second))
+    EXPECT_THAT(Solve2(tc.first), IsOkAndHolds(tc.second))
         << tc.first << " should be " << tc.second;
   }
 }

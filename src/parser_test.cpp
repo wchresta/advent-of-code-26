@@ -43,8 +43,6 @@ TEST(IntTest, FailsOnNonDigit) { EXPECT_FALSE(Int().run("x1").has_value()); }
 
 TEST(IntTest, FailsOnEmpty) { EXPECT_FALSE(Int().run("").has_value()); }
 
-
-
 // Satisfy
 
 TEST(SatisfyTest, AcceptsMatchingChar) {

@@ -9,10 +9,10 @@ namespace day04 {
 using absl::StatusOr;
 using absl::string_view;
 using std::string;
-string solveDay();
+string SolveDay();
 
-StatusOr<string> solve1(string_view);
-StatusOr<int> solve1_line(string_view);
+StatusOr<string> Solve1(string_view);
+StatusOr<int> Solve1Line(string_view);
 
-StatusOr<string> solve2(string_view);
+StatusOr<string> Solve2(string_view);
 }  // namespace day04
