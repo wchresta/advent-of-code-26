@@ -19,7 +19,6 @@ namespace day06 {
 using absl::StatusOr;
 using absl::StrFormat;
 using absl::string_view;
-using absl::StrJoin;
 using core::parser::Char;
 using core::parser::Int;
 using core::parser::Lines;

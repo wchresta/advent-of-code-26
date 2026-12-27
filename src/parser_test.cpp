@@ -103,6 +103,36 @@ TEST(Many1Test, FailsWithZeroMatches) {
   EXPECT_FALSE(r.has_value());
 }
 
+// TakeWhile
+
+TEST(TakeWhileTest, CollectsRepeatedMatches) {
+  auto r = TakeWhile([](char c) { return c == 'x'; }).run("xxxyy");
+  ASSERT_TRUE(r.has_value());
+  EXPECT_THAT(r->value, "xxx");
+  EXPECT_EQ(r->rest, "yy");
+}
+
+TEST(TakeWhileTest, SucceedsWithZeroMatches) {
+  auto r = TakeWhile([](char c) { return c == 'x'; }).run("zzzyy");
+  ASSERT_TRUE(r.has_value());
+  EXPECT_THAT(r->value, "");
+  EXPECT_EQ(r->rest, "zzzyy");
+}
+
+// TakeWhile1
+
+TEST(TakeWhile1Test, CollectsRepeatedMatches) {
+  auto r = TakeWhile1([](char c) { return c == 'x'; }).run("xxxyy");
+  ASSERT_TRUE(r.has_value());
+  EXPECT_THAT(r->value, "xxx");
+  EXPECT_EQ(r->rest, "yy");
+}
+
+TEST(TakeWhile1Test, SucceedsWithZeroMatches) {
+  auto r = TakeWhile1([](char c) { return c == 'x'; }).run("zzzyy");
+  EXPECT_FALSE(r.has_value());
+}
+
 // ParseAll
 
 TEST(ParseAllTest, ReturnsValueWhenAllInputConsumed) {

@@ -108,6 +108,7 @@ Parser<int> Int();
 Parser<char> Satisfy(std::function<bool(char)> ok);
 Parser<char> Char(char c);
 Parser<string> String(string t);
+Parser<string> NonEmpty(Parser<string> p);
 
 template <typename A>
 Parser<vector<A>> Many(Parser<A> p) {
@@ -130,6 +131,9 @@ Parser<vector<A>> Many1(Parser<A> p) {
     return *result;
   });
 }
+
+Parser<string> TakeWhile(std::function<bool(char)> ok);
+Parser<string> TakeWhile1(std::function<bool(char)> ok);
 
 template <typename A, typename S>
 Parser<vector<A>> SepBy(Parser<A> p, Parser<S> s) {

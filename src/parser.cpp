@@ -64,4 +64,23 @@ Parser<string> String(string t) {
   });
 }
 
+Parser<string> NonEmpty(Parser<string> p) {
+  return Parser<string>([p = std::move(p)](string_view s) -> Reply<string> {
+    auto result = p.run(s);
+    if (!result || result->value == "") return std::nullopt;
+    return Success(std::move(result->value), std::move(result->rest));
+  });
+}
+
+Parser<string> TakeWhile(std::function<bool(char)> ok) {
+  return Parser<string>([ok = std::move(ok)](string_view s) -> Reply<string> {
+    int i;
+    for (i = 0; i < s.size() && ok(s[i]); ++i) {
+    }
+    return Success<string>(string(s.substr(0, i)), s.substr(i));
+  });
+}
+
+Parser<string> TakeWhile1(std::function<bool(char)> ok) { return NonEmpty(TakeWhile(ok)); }
+
 }  // namespace core::parser
