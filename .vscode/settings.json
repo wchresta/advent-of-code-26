@@ -10,5 +10,12 @@
     "--query-driver=/nix/store/*-gcc-wrapper-*/bin/g++",
     "--background-index",
     "--header-insertion=never"
-    ]
+    ],
+    "cmake.debugConfig": {
+      "setupCommands": [
+        { "text": "-enable-pretty-printing", "ignoreFailures": true }
+      ],
+      "MIMode": "gdb",
+        "miDebuggerPath": "/nix/store/xy2jdcxiidn2sym1mbzwdr1n1jvhwg59-gdb-17.2/bin/gdb",
+    }
 }

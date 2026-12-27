@@ -26,6 +26,8 @@
         clang-tools
       ];
 
+      GDB = "${pkgs.gdb}/bin/gdb";
+
       shellHook = ''
         alias b='cmake --build --preset dev'
         alias t='b && ctest --preset dev --output-on-failure'
