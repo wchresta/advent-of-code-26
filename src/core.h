@@ -50,7 +50,7 @@ StatusOr<string> SolveLines(string_view input, LineSolver<T> solver, LineAggrega
 
 template <typename T>
 StatusOr<string> ParseSolve(string_view input, Parser<T> parse, PSolver<T> solve) {
-  ABSL_ASSIGN_OR_RETURN(T val, parse(input), _.SetAppend() << "during parsing");
+  ABSL_ASSIGN_OR_RETURN(T val, parse(input), _.SetAppend() << " during parsing");
   return solve(std::move(val));
 }
 

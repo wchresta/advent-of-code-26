@@ -40,6 +40,26 @@ template <typename A>
 class Parser {
  public:
   std::function<Reply<A>(string_view)> run;
+
+  template <typename F>
+  auto AndThen(F f) const -> std::invoke_result_t<F, A> {
+    using Q = std::invoke_result_t<F, A>;
+    return Q([p = *this, f = move(f)](string_view s) -> decltype(std::declval<Q>().run(s)) {
+      auto r = p.run(s);
+      if (!r) return std::nullopt;
+      return f(move(r->value)).run(r->rest);
+    });
+  }
+
+  template <typename F>
+  auto Map(F f) const -> Parser<std::invoke_result_t<F, A>> {
+    using B = std::invoke_result_t<F, A>;
+    return Parser<B>([p = *this, f = move(f)](string_view s) -> Reply<B> {
+      auto r = p.run(s);
+      if (!r) return std::nullopt;
+      return Success<B>(f(move(r->value)), r->rest);
+    });
+  }
 };
 
 template <typename... As>
@@ -83,17 +103,6 @@ Parser<A> operator<<(Parser<A> a, Parser<B> b) {
   });
 };
 
-template <typename A>
-StatusOr<A> ParseAll(Parser<A> a, string_view s) {
-  const auto& result = a.run(s);
-  if (!result)
-    return absl::InvalidArgumentError(StrFormat("Parsing failed: `%s`", s.substr(0, 10)));
-  if (result->rest != "")
-    return absl::InvalidArgumentError(
-        StrFormat("Parser did not consume all input: `%s` is left", s.substr(0, 10)));
-  return std::move(result->value);
-}
-
 Parser<int> Digit();
 Parser<int> Int();
 Parser<char> Satisfy(std::function<bool(char)> ok);
@@ -120,6 +129,47 @@ Parser<vector<A>> Many1(Parser<A> p) {
     if (!result || result->value.empty()) return std::nullopt;
     return *result;
   });
+}
+
+template <typename A, typename S>
+Parser<vector<A>> SepBy(Parser<A> p, Parser<S> s) {
+  return Parser<vector<A>>([p = move(p), s = move(s)](string_view str) -> Reply<vector<A>> {
+    auto result = Seq(p, Many(s >> p)).run(str);
+    if (!result) return Success<vector<A>>({}, str);
+    auto [head, as] = result->value;
+    as.insert(as.begin(), head);
+    return Success(move(as), result->rest);
+  });
+}
+
+template <typename A, typename S>
+Parser<vector<A>> SepBy1(Parser<A> p, Parser<S> s) {
+  return Parser<vector<A>>([p = SepBy(move(p), move(s))](string_view str) -> Reply<vector<A>> {
+    auto result = p.run(str);
+    if (!result || result->value.empty()) return std::nullopt;
+    return *result;
+  });
+}
+
+template <typename A>
+Parser<vector<A>> Lines(Parser<A> p) {
+  return SepBy(p, Many1(Char('\n'))) << Many(Char('\n'));
+}
+
+template <typename A>
+Parser<vector<A>> Lines1(Parser<A> p) {
+  return SepBy1(p, Many1(Char('\n'))) << Many(Char('\n'));
+}
+
+template <typename A>
+StatusOr<A> ParseAll(Parser<A> a, string_view s) {
+  const auto& result = a.run(s);
+  if (!result)
+    return absl::InvalidArgumentError(StrFormat("Parsing failed: `%s`", s.substr(0, 10)));
+  if (result->rest != "")
+    return absl::InvalidArgumentError(
+        StrFormat("Parser did not consume all input: `%s` is left", s.substr(0, 10)));
+  return std::move(result->value);
 }
 
 }  // namespace core::parser
