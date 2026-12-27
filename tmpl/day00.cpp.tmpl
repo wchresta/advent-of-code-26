@@ -3,9 +3,11 @@
 #include <absl/status/status_macros.h>
 #include <absl/status/statusor.h>
 #include <absl/strings/str_format.h>
+#include <absl/strings/str_split.h>
 #include <absl/strings/string_view.h>
 
 #include <string>
+#include <vector>
 
 #include "core.h"
 
@@ -13,7 +15,9 @@ namespace day00 {
 using absl::StatusOr;
 using absl::StrFormat;
 using absl::string_view;
+using absl::StrSplit;
 using std::string;
+using std::vector;
 
 string solveDay() {
   auto part1 = core::SolveFile("day00", solve1);
@@ -21,16 +25,23 @@ string solveDay() {
   return StrFormat("%s\n%s", part1, part2);
 }
 
-StatusOr<string> solve1(string_view input) {
-  return core::SolveLines<int>(input, solve1_line, core::SumAgg);
+// Views into the input text: only valid while the input string is alive.
+using Input = vector<string_view>;
+
+StatusOr<Input> parseInput(string_view input) {
+  return Input(StrSplit(input, '\n', absl::SkipEmpty()));
 }
 
-StatusOr<int> solve1_line(string_view line) { return 0; }
+StatusOr<string> pSolve1(Input input) { return StrFormat("%d", 0); }
+
+StatusOr<string> solve1(string_view input) {
+  return core::ParseSolve(input, parseInput, pSolve1);
+}
+
+StatusOr<string> pSolve2(Input input) { return StrFormat("%d", 0); }
 
 StatusOr<string> solve2(string_view input) {
-  return core::SolveLines<int>(input, solve2_line, core::SumAgg);
+  return core::ParseSolve(input, parseInput, pSolve2);
 }
-
-StatusOr<int> solve2_line(string_view line) { return 0; }
 
 }  // namespace day00

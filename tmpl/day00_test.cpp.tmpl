@@ -6,19 +6,15 @@
 namespace day00 {
 namespace {
 
-const std::string kPart1 = R"(example
-input
-)";
-
-const std::string kPart2 = R"(example
+const std::string kTestInput = R"(example
 input
 )";
 
 TEST(Day00Test, Solve1ReturnsCorrectValue) {
-  EXPECT_THAT(solve1(kPart1), absl_testing::IsOkAndHolds("0"));
+  EXPECT_THAT(solve1(kTestInput), absl_testing::IsOkAndHolds("0"));
 }
 TEST(Day00Test, Solve2ReturnsCorrectValue) {
-  EXPECT_THAT(solve2(kPart2), absl_testing::IsOkAndHolds("0"));
+  EXPECT_THAT(solve2(kTestInput), absl_testing::IsOkAndHolds("0"));
 }
 }  // namespace
 }  // namespace day00
