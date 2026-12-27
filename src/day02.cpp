@@ -1,12 +1,16 @@
 #include "day02.h"
 
+#include <absl/status/status.h>
 #include <absl/status/status_macros.h>
 #include <absl/status/statusor.h>
 #include <absl/strings/str_format.h>
 #include <absl/strings/string_view.h>
 
 #include <algorithm>
+#include <array>
 #include <string>
+#include <string_view>
+#include <unordered_map>
 
 #include "core.h"
 

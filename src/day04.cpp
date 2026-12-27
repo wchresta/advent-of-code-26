@@ -1,6 +1,5 @@
 #include "day04.h"
 
-#include <absl/status/status_macros.h>
 #include <absl/status/statusor.h>
 #include <absl/strings/str_format.h>
 #include <absl/strings/str_replace.h>
@@ -8,6 +7,8 @@
 
 #include <optional>
 #include <string>
+#include <string_view>
+#include <utility>
 #include <vector>
 
 #include "core.h"

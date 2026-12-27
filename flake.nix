@@ -30,8 +30,15 @@
         alias b='cmake --build --preset dev'
         alias t='b && ctest --preset dev --output-on-failure'
         alias c='cmake --preset dev'
-        alias f='clang-format -i src/*.cpp src/*.h'
-        r() { cmake --preset dev && ./build/dev/''${1}_main; }
+        f() {
+          local changed
+          changed=$(jj diff --summary 'glob:src/*.cpp' | awk '$1 != "D" {print $2}')
+          [ -n "$changed" ] && run-clang-tidy -p build/dev -fix -quiet $changed >/dev/null
+          clang-format -i src/*.cpp src/*.h
+        }
+        r() {
+          cmake --preset dev && ./build/dev/''${1}_main;
+        }
         [ -d build/dev ] || cmake --present dev
       '';
     };

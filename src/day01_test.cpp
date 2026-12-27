@@ -3,6 +3,10 @@
 #include <absl/status/status_matchers.h>
 #include <gtest/gtest.h>
 
+#include <string>
+
+#include "gmock/gmock.h"
+
 namespace day01 {
 namespace {
 using absl_testing::IsOkAndHolds;
