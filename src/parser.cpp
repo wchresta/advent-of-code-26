@@ -1,7 +1,7 @@
 #include "parser.h"
 
-#include <absl/strings/string_view.h>
-
+#include <cctype>
+#include <functional>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -23,13 +23,17 @@ Parser<int> Digit() {
 
 Parser<int> Int() {
   return Parser<int>([](string_view s) -> Reply<int> {
-    auto r = Many1(Digit()).run(s);
+    Reply<optional<char>> msign = Option(OneOf("+-")).run(s);
+    if (!msign) return std::nullopt;
+    auto r = Many1(Digit()).run(msign->rest);
+    auto sign = msign->value;
     if (!r) return std::nullopt;
     int value = 0;
     for (auto& d : r->value) {
       value *= 10;
       value += d;
     }
+    if (sign.has_value() && *sign == '-') value *= -1;
     return Success(value, r->rest);
   });
 }
@@ -54,6 +58,17 @@ Parser<char> Char(char c) {
     return std::nullopt;
   });
 }
+
+Parser<char> OneOf(Span<const char> cs) {
+  return Satisfy([cs = std::move(cs)](char c) {
+    for (const char& other : cs) {
+      if (other == c) return true;
+    }
+    return false;
+  });
+}
+
+Parser<char> OneOf(string cs) { return OneOf(Span<const char>(cs)); }
 
 Parser<string> String(string t) {
   return Parser<string>([t](string_view s) -> Reply<string> {
@@ -82,5 +97,7 @@ Parser<string> TakeWhile(std::function<bool(char)> ok) {
 }
 
 Parser<string> TakeWhile1(std::function<bool(char)> ok) { return NonEmpty(TakeWhile(ok)); }
+
+Parser<string> Word() { return TakeWhile(isalnum); }
 
 }  // namespace core::parser

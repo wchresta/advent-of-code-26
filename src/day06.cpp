@@ -1,10 +1,12 @@
 #include "day06.h"
 
+#include <absl/status/status.h>
 #include <absl/status/statusor.h>
 #include <absl/strings/str_format.h>
-#include <absl/strings/str_join.h>
 #include <absl/strings/string_view.h>
 
+#include <algorithm>
+#include <iterator>
 #include <queue>
 #include <string>
 #include <string_view>
@@ -19,6 +21,7 @@ namespace day06 {
 using absl::StatusOr;
 using absl::StrFormat;
 using absl::string_view;
+using core::Pos;
 using core::parser::Char;
 using core::parser::Int;
 using core::parser::Lines;
@@ -31,9 +34,6 @@ using std::string;
 using std::unordered_map;
 using std::unordered_set;
 using std::vector;
-
-Pos operator+(Pos a, Pos b) { return Pos(a.x + b.x, a.y + b.y); }
-Pos operator-(Pos a, Pos b) { return Pos(a.x - b.x, a.y - b.y); }
 
 string SolveDay() {
   unordered_map<int, Pos> pos;

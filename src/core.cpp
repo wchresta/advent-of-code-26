@@ -59,4 +59,5 @@ string SolveFile(const string& name, StatusSolver solve) {
 StatusOr<string> SumAgg(Span<const int> nums) {
   return StrFormat("%d", absl::c_accumulate(nums, 0));
 }
+
 }  // namespace core

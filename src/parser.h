@@ -5,6 +5,7 @@
 #include <absl/strings/numbers.h>
 #include <absl/strings/str_format.h>
 #include <absl/strings/string_view.h>
+#include <absl/types/span.h>
 
 #include <optional>
 #include <span>
@@ -15,6 +16,7 @@
 
 namespace core::parser {
 using absl::FunctionRef;
+using absl::Span;
 using absl::StatusOr;
 using absl::StrFormat;
 using absl::string_view;
@@ -43,12 +45,13 @@ class Parser {
 
   template <typename F>
   auto AndThen(F f) const -> std::invoke_result_t<F, A> {
-    using Q = std::invoke_result_t<F, A>;
-    return Q([p = *this, f = move(f)](string_view s) -> decltype(std::declval<Q>().run(s)) {
-      auto r = p.run(s);
-      if (!r) return std::nullopt;
-      return f(move(r->value)).run(r->rest);
-    });
+    using ParserB = std::invoke_result_t<F, A>;
+    return ParserB(
+        [p = *this, f = move(f)](string_view s) -> decltype(std::declval<ParserB>().run(s)) {
+          auto r = p.run(s);
+          if (!r) return std::nullopt;
+          return f(move(r->value)).run(r->rest);
+        });
   }
 
   template <typename F>
@@ -79,9 +82,21 @@ Parser<tuple<As...>> Seq(Parser<As>... ps) {
     return std::apply(
         [&](auto&... slot) -> Reply<R> {
           if (!(step(ps, slot) && ...)) return std::nullopt;
-          return Success(R{std::move(*slot)...}, s);
+          return Success(R{move(*slot)...}, s);
         },
         slots);
+  });
+}
+
+template <typename A>
+Parser<A> Choice(vector<Parser<A>> ps) {
+  return Parser<A>([ps](string_view s) -> Reply<A> {
+    for (auto p : ps) {
+      auto result = p.run(s);
+      if (!result) continue;
+      return result;
+    }
+    return std::nullopt;
   });
 }
 
@@ -107,7 +122,10 @@ Parser<int> Digit();
 Parser<int> Int();
 Parser<char> Satisfy(std::function<bool(char)> ok);
 Parser<char> Char(char c);
+Parser<char> OneOf(span<char> cs);
+Parser<char> OneOf(string cs);
 Parser<string> String(string t);
+Parser<string> Word();
 Parser<string> NonEmpty(Parser<string> p);
 
 template <typename A>
@@ -116,8 +134,8 @@ Parser<vector<A>> Many(Parser<A> p) {
     vector<A> as;
     while (true) {
       Reply<A> result = p.run(s);
-      if (!result) return Success(std::move(as), s);
-      as.push_back(std::move(result->value));
+      if (!result) return Success(move(as), s);
+      as.push_back(move(result->value));
       s = result->rest;
     }
   });
@@ -166,6 +184,15 @@ Parser<vector<A>> Lines1(Parser<A> p) {
 }
 
 template <typename A>
+Parser<optional<A>> Option(Parser<A> p) {
+  return Parser<optional<A>>([p = move(p)](string_view s) -> Reply<optional<A>> {
+    auto result = p.run(s);
+    if (!result) return Success<optional<A>>(std::nullopt, s);
+    return Success<optional<A>>(move(result->value), move(result->rest));
+  });
+}
+
+template <typename A>
 StatusOr<A> ParseAll(Parser<A> a, string_view s) {
   const auto& result = a.run(s);
   if (!result)
@@ -173,7 +200,7 @@ StatusOr<A> ParseAll(Parser<A> a, string_view s) {
   if (result->rest != "")
     return absl::InvalidArgumentError(
         StrFormat("Parser did not consume all input: `%s` is left", s.substr(0, 10)));
-  return std::move(result->value);
+  return move(result->value);
 }
 
 }  // namespace core::parser

@@ -21,12 +21,14 @@
 
     devShells.default = pkgs.mkShell {
       inputsFrom = [ aoc26 ];
+      hardeningDisable = [ "fortify" "fortify3" ];
       packages = with pkgs; [
         gdb
         clang-tools
       ];
 
       GDB = "${pkgs.gdb}/bin/gdb";
+
 
       shellHook = ''
         alias b='cmake --build --preset dev'

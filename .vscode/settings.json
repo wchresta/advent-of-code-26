@@ -12,6 +12,7 @@
     "--header-insertion=never"
     ],
     "cmake.debugConfig": {
+      "cwd": "${workspaceFolder}",
       "setupCommands": [
         { "text": "-enable-pretty-printing", "ignoreFailures": true }
       ],

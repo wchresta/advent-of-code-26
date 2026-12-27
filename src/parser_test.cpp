@@ -4,9 +4,6 @@
 #include <absl/status/status_matchers.h>
 #include <gtest/gtest.h>
 
-#include <string>
-#include <vector>
-
 #include "gmock/gmock.h"
 
 namespace core::parser {
@@ -32,11 +29,25 @@ TEST(DigitTest, FailsOnEmpty) { EXPECT_FALSE(Digit().run("").has_value()); }
 
 // Int
 
-TEST(IntTest, ParsesSingleDigit) {
+TEST(IntTest, ParsesDigits) {
   auto r = Int().run("127abc");
   ASSERT_TRUE(r.has_value());
   EXPECT_EQ(r->value, 127);
   EXPECT_EQ(r->rest, "abc");
+}
+
+TEST(IntTest, ParsesPlusSignDigits) {
+  auto r = Int().run("+123");
+  ASSERT_TRUE(r.has_value());
+  EXPECT_EQ(r->value, 123);
+  EXPECT_EQ(r->rest, "");
+}
+
+TEST(IntTest, ParsesNegativeSignDigits) {
+  auto r = Int().run("-123");
+  ASSERT_TRUE(r.has_value());
+  EXPECT_EQ(r->value, -123);
+  EXPECT_EQ(r->rest, "");
 }
 
 TEST(IntTest, FailsOnNonDigit) { EXPECT_FALSE(Int().run("x1").has_value()); }

@@ -5,12 +5,14 @@
 
 #include <string>
 
+#include "core.h"
 #include "gmock/gmock.h"
 
 namespace day06 {
 namespace {
+using core::Pos;
 
-const std::string k_test_input = R"(7-8
+const std::string kTestInput = R"(7-8
 6-9,8
 1-4,6
 5-7,6,2
@@ -20,7 +22,7 @@ const std::string k_test_input = R"(7-8
 )";
 
 TEST(Day06Test, Solve1ReturnsCorrectValue) {
-  EXPECT_THAT(Solve1(k_test_input), absl_testing::IsOkAndHolds("6"));
+  EXPECT_THAT(Solve1(kTestInput), absl_testing::IsOkAndHolds("6"));
 }
 TEST(Day06Test, Solve2ReturnsCorrectValue) {
   PosMap pos;
@@ -28,7 +30,7 @@ TEST(Day06Test, Solve2ReturnsCorrectValue) {
   pos[2] = Pos(10, 22);
   pos[3] = Pos(12, 20);
 
-  EXPECT_THAT(Solve2(pos, 7, k_test_input), absl_testing::IsOkAndHolds("12,22"));
+  EXPECT_THAT(Solve2(pos, 7, kTestInput), absl_testing::IsOkAndHolds("12,22"));
 }
 }  // namespace
 }  // namespace day06
