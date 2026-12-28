@@ -119,6 +119,7 @@ Parser<A> operator<<(Parser<A> a, Parser<B> b) {
 };
 
 Parser<int> Digit();
+Parser<int64_t> Int64();
 Parser<int> Int();
 Parser<char> Satisfy(std::function<bool(char)> ok);
 Parser<char> Char(char c);
@@ -127,6 +128,7 @@ Parser<char> OneOf(string cs);
 Parser<string> String(string t);
 Parser<string> Word();
 Parser<string> NonEmpty(Parser<string> p);
+Parser<char> Newline();
 
 template <typename A>
 Parser<vector<A>> Many(Parser<A> p) {
@@ -195,11 +197,13 @@ Parser<optional<A>> Option(Parser<A> p) {
 template <typename A>
 StatusOr<A> ParseAll(Parser<A> a, string_view s) {
   const auto& result = a.run(s);
-  if (!result)
+  if (!result) {
     return absl::InvalidArgumentError(StrFormat("Parsing failed: `%s`", s.substr(0, 10)));
-  if (result->rest != "")
+  }
+  if (result->rest != "") {
     return absl::InvalidArgumentError(
         StrFormat("Parser did not consume all input: `%s` is left", s.substr(0, 10)));
+  }
   return move(result->value);
 }
 

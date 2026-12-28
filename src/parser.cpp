@@ -1,6 +1,7 @@
 #include "parser.h"
 
 #include <cctype>
+#include <cstdint>
 #include <functional>
 #include <optional>
 #include <string>
@@ -21,14 +22,14 @@ Parser<int> Digit() {
   });
 }
 
-Parser<int> Int() {
-  return Parser<int>([](string_view s) -> Reply<int> {
+Parser<int64_t> Int64() {
+  return Parser<int64_t>([](string_view s) -> Reply<int64_t> {
     Reply<optional<char>> msign = Option(OneOf("+-")).run(s);
     if (!msign) return std::nullopt;
     auto r = Many1(Digit()).run(msign->rest);
     auto sign = msign->value;
     if (!r) return std::nullopt;
-    int value = 0;
+    int64_t value = 0;
     for (auto& d : r->value) {
       value *= 10;
       value += d;
@@ -36,6 +37,10 @@ Parser<int> Int() {
     if (sign.has_value() && *sign == '-') value *= -1;
     return Success(value, r->rest);
   });
+}
+
+Parser<int> Int() {
+  return Int64().Map([](int64_t n) { return static_cast<int>(n); });
 }
 
 Parser<char> Satisfy(std::function<bool(char)> ok) {
@@ -99,5 +104,7 @@ Parser<string> TakeWhile(std::function<bool(char)> ok) {
 Parser<string> TakeWhile1(std::function<bool(char)> ok) { return NonEmpty(TakeWhile(ok)); }
 
 Parser<string> Word() { return TakeWhile(isalnum); }
+
+Parser<char> Newline() { return Char('\n'); };
 
 }  // namespace core::parser

@@ -3,6 +3,7 @@
 #include <absl/status/statusor.h>
 #include <absl/strings/str_format.h>
 
+#include <cstdlib>
 #include <iostream>
 #include <optional>
 #include <ostream>
@@ -101,8 +102,8 @@ class Resolver {
 
         // Subsitute X everywhere
         for (auto& k : recipes_) {
-          if (&r == &k) continue;  // Never re-write itself
-          if (!k.terms.contains(v)) continue; // Nothing to re-write
+          if (&r == &k) continue;              // Never re-write itself
+          if (!k.terms.contains(v)) continue;  // Nothing to re-write
           k -= r * (k.terms[v] / vt->second);
         }
         break;

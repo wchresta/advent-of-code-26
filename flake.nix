@@ -41,7 +41,7 @@
           clang-format -i src/*.cpp src/*.h
         }
         r() {
-          cmake --preset dev && ./build/dev/''${1}_main;
+          cmake --preset dev 1>&2 && ./build/dev/''${1}_main;
         }
         [ -d build/dev ] || cmake --present dev
       '';
