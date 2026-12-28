@@ -14,7 +14,7 @@
 namespace day07 {
 using absl::StatusOr;
 using absl::string_view;
-using core::Pos;
+using core::IPos;
 using std::string;
 using std::variant;
 using std::vector;

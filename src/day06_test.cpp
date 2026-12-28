@@ -10,7 +10,7 @@
 
 namespace day06 {
 namespace {
-using core::Pos;
+using core::IPos;
 
 const std::string kTestInput = R"(7-8
 6-9,8
@@ -26,9 +26,9 @@ TEST(Day06Test, Solve1ReturnsCorrectValue) {
 }
 TEST(Day06Test, Solve2ReturnsCorrectValue) {
   PosMap pos;
-  pos[1] = Pos(11, 20);
-  pos[2] = Pos(10, 22);
-  pos[3] = Pos(12, 20);
+  pos[1] = IPos(11, 20);
+  pos[2] = IPos(10, 22);
+  pos[3] = IPos(12, 20);
 
   EXPECT_THAT(Solve2(pos, 7, kTestInput), absl_testing::IsOkAndHolds("12,22"));
 }

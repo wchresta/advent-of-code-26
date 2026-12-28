@@ -12,11 +12,11 @@
 namespace day06 {
 using absl::StatusOr;
 using absl::string_view;
-using core::Pos;
+using core::IPos;
 using std::string;
 using std::unordered_map;
 
-using PosMap = unordered_map<int, Pos>;
+using PosMap = unordered_map<int, IPos>;
 
 string SolveDay();
 

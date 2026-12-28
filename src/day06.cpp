@@ -21,7 +21,7 @@ namespace day06 {
 using absl::StatusOr;
 using absl::StrFormat;
 using absl::string_view;
-using core::Pos;
+using core::IPos;
 using core::parser::Char;
 using core::parser::Int;
 using core::parser::Lines;
@@ -36,10 +36,10 @@ using std::unordered_set;
 using std::vector;
 
 string SolveDay() {
-  unordered_map<int, Pos> pos;
-  pos[1] = Pos(47, 30);
-  pos[2] = Pos(29, 59);
-  pos[3] = Pos(56, 35);
+  unordered_map<int, IPos> pos;
+  pos[1] = IPos(47, 30);
+  pos[2] = IPos(29, 59);
+  pos[3] = IPos(56, 35);
 
   auto part1 = core::SolveFile("day06", Solve1);
   auto part2 = core::SolveFile("day06", [&](string_view s) { return Solve2(pos, 2026, s); });
@@ -150,7 +150,7 @@ StatusOr<string> PSolve2(PosMap pos, int want, Input input) {
     queue.pop();
 
     // By construction, there should always be exactly two neigbours that we have seen before.
-    vector<Pos> npos;
+    vector<IPos> npos;
     for (auto next : edges[curr]) {
       if (seen.insert(next).second) queue.push(next);
       if (base_pos.contains(next)) npos.push_back(base_pos[next]);
@@ -159,13 +159,13 @@ StatusOr<string> PSolve2(PosMap pos, int want, Input input) {
     if (npos.size() == 2) {
       // We are in the middle; where we have two known neighbours.
       // The max of both coordinates is our coordinate.
-      base_pos[curr] = Pos(std::max(npos[0].x, npos[1].x), std::max(npos[0].y, npos[1].y));
+      base_pos[curr] = IPos(std::max(npos[0].x, npos[1].x), std::max(npos[0].y, npos[1].y));
     } else if (npos.size() == 1) {
       // We are at the edge, where one of the coordinates must be 0.
       if (npos[0].x == 0) {
-        base_pos[curr] = Pos(0, npos[0].y + 1);
+        base_pos[curr] = IPos(0, npos[0].y + 1);
       } else {
-        base_pos[curr] = Pos(npos[0].x + 1, 0);
+        base_pos[curr] = IPos(npos[0].x + 1, 0);
       }
     } else {
       return absl::InvalidArgumentError(
@@ -186,16 +186,16 @@ StatusOr<string> PSolve2(PosMap pos, int want, Input input) {
   auto v_diff = v2_pos - v1_pos;
   auto v_base_diff = v2_base_pos - v1_base_pos;
   // We want to know what (1,0) and (0,1) are in our pos space
-  Pos base = Pos(v_diff.x / v_base_diff.x, v_diff.y / v_base_diff.y);
+  IPos base = IPos(v_diff.x / v_base_diff.x, v_diff.y / v_base_diff.y);
 
   // The base coordinate of our target light.
-  Pos want_base_pos = base_pos[want];
+  IPos want_base_pos = base_pos[want];
   // The known difference v1 -> want in base space.
-  Pos want_base_diff = want_base_pos - v1_base_pos;
+  IPos want_base_diff = want_base_pos - v1_base_pos;
   // Let's map this diff to the real space.
-  Pos want_diff = Pos(want_base_diff.x * base.x, want_base_diff.y * base.y);
+  IPos want_diff = IPos(want_base_diff.x * base.x, want_base_diff.y * base.y);
   // And now we know how to get to want from v1.
-  Pos want_pos = v1_pos + want_diff;
+  IPos want_pos = v1_pos + want_diff;
 
   return StrFormat("%v", want_pos);
 }

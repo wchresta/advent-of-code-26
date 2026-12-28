@@ -21,7 +21,7 @@ using absl::StatusOr;
 using absl::StrFormat;
 using absl::string_view;
 using core::DPos;
-using core::Pos;
+using core::IPos;
 using core::parser::Char;
 using core::parser::Choice;
 using core::parser::Int;
@@ -46,11 +46,11 @@ using Input = LocationRecipes;
 
 Parser<Recipe> ParseRecipe() {
   auto parse_pos =
-      Seq(Int() << Char(','), Int()).Map([](auto t) { return make_from_tuple<Pos>(t); });
+      Seq(Int() << Char(','), Int()).Map([](auto t) { return make_from_tuple<IPos>(t); });
 
   auto recipe = [parse_pos](string var) {
     return Choice<Recipe>({
-        (String("at ") >> parse_pos).Map([&](Pos pos) -> Recipe {
+        (String("at ") >> parse_pos).Map([&](IPos pos) -> Recipe {
           return Recipe({{var, 1.0}}, static_cast<DPos>(pos));
         }),
         (String("between ") >> Seq(Word() << String(" and "), Word())).Map([&](auto t) -> Recipe {
@@ -113,20 +113,20 @@ class Resolver {
     for (auto r : recipes_) {
       if (r.terms.size() != 1) continue;
       auto it = r.terms.begin();
-      if (it->second != 0) values_[it->first] = static_cast<Pos>(r.c / it->second);
+      if (it->second != 0) values_[it->first] = static_cast<IPos>(r.c / it->second);
     }
   }
 
-  optional<Pos> Value(string var) {
+  optional<IPos> Value(string var) {
     if (values_.contains(var)) return values_[var];
     return std::nullopt;
   }
 
-  unordered_map<string, Pos> Values() { return values_; }
+  unordered_map<string, IPos> Values() { return values_; }
 
  private:
   LocationRecipes recipes_;
-  unordered_map<string, Pos> values_ = {};
+  unordered_map<string, IPos> values_ = {};
 };
 
 StatusOr<string> PSolve(LocationRecipes rs) {
